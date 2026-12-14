@@ -1,0 +1,57 @@
+---
+import WorkItem from "@/components/work-item.astro"
+import { copy, sections, type Locale } from "@/content"
+
+interface Props {
+  lang: Locale
+}
+
+const { lang } = Astro.props
+const t = copy[lang]
+const linkClass = "underline underline-offset-4 hover:text-primary"
+---
+
+<div class="flex w-full min-w-0 flex-col gap-16 text-sm leading-loose sm:gap-20">
+  <div class="pt-12 sm:pt-20">
+    <p class="mb-4 font-mono text-xs font-light tracking-tighter text-muted-foreground">{t.location}</p>
+    <h1 class="mb-2 text-2xl font-medium">Roman Denysov</h1>
+    <p class="mb-4 text-base text-pretty">
+      {t.role}
+      <a data-event="ergodic_link_hero" href="https://ergodic.sk" target="_blank" rel="noopener noreferrer" class={linkClass}
+        >Ergodic s.r.o.</a
+      >
+    </p>
+    <div class="mb-5 flex max-w-2xl flex-col gap-2 leading-relaxed text-pretty">
+      <p>{t.lead}</p>
+      <p class="text-muted-foreground">{t.current}</p>
+    </div>
+    <p class="text-muted-foreground">
+      {t.available}
+      {t.reach}
+      <a data-event="email_link_hero" class={linkClass} href="mailto:hello@denysov.dev">{t.email}</a>
+      {t.or}
+      <a
+        data-event="linkedin_link_hero"
+        href="https://www.linkedin.com/in/roman-denysov/"
+        class={linkClass}
+        target="_blank"
+        rel="noopener noreferrer">LinkedIn</a
+      >.
+    </p>
+  </div>
+
+  {
+    sections.map((section) => (
+      <section class="w-full" aria-labelledby={section.id}>
+        <h2 id={section.id} class="mb-5 text-sm font-light tracking-wide text-muted-foreground uppercase">
+          {section.title[lang]}
+        </h2>
+        <ul data-section={section.id} class="w-full overflow-visible border-t border-border">
+          {section.items.map((item) => (
+            <WorkItem item={item} lang={lang} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

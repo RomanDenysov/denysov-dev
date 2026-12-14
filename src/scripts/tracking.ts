@@ -35,19 +35,18 @@ document.addEventListener("visibilitychange", () => {
   }
 })
 
-// Work list scrolled into view
-const workSection = document.querySelector("[data-section='work']")
-if (workSection) {
+// Each work section scrolled into view (once per section)
+document.querySelectorAll<HTMLElement>("[data-section]").forEach((section) => {
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return
-      track("work_section_viewed")
+      track("work_section_viewed", { section: section.dataset.section ?? "" })
       observer.disconnect()
     },
     { threshold: 0.3 },
   )
-  observer.observe(workSection)
-}
+  observer.observe(section)
+})
 
 // Hovered a project long enough to see its preview (once per project)
 const previewed = new Set<string>()

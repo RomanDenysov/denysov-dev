@@ -1,36 +1,19 @@
-# Astro + React + TypeScript + shadcn/ui
+# denysov.dev
 
-This is a template for a new Astro project with React, TypeScript, and shadcn/ui.
+Personal site of Roman Denysov. One page in English (`/`) and Slovak (`/sk/`), built with Astro and Tailwind CSS, deployed as a static site on Vercel.
 
-## Adding components
-
-To add components to your app, run the following command:
+## Develop
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `src/components` directory.
+`pnpm build` writes the static site and `sitemap-index.xml` to `dist/`. `pnpm typecheck` and `pnpm lint` run the checks.
 
-## Using components
+## Where things live
 
-To use the components in your app, import them in an `.astro` file:
-
-```astro
----
-import { Button } from "@/components/ui/button"
----
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Astro App</title>
-  </head>
-  <body>
-    <div class="grid h-screen place-items-center content-center">
-      <Button>Button</Button>
-    </div>
-  </body>
-</html>
-```
+- `src/content.ts`: all copy and the project list, in both languages. Add a project here.
+- `src/components/home.astro`: the page, shared by both locales.
+- `src/layouts/main.astro`: head, SEO tags, JSON-LD, footer.
+- `src/scripts/tracking.ts`: Vercel Analytics custom events (`data-event` clicks, engaged visits, section views, preview hovers, email copies).
