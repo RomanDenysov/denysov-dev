@@ -1,12 +1,18 @@
 ---
-import Analytics from '@vercel/analytics/astro';
+import Analytics from "@vercel/analytics/astro"
 import "@/styles/global.css"
+import { copy, localePath, siteUrl, type Locale } from "@/content"
 
-const siteUrl = "https://denysov.dev/"
+interface Props {
+  lang: Locale
+}
+
+const { lang } = Astro.props
+const t = copy[lang]
+const other: Locale = lang === "en" ? "sk" : "en"
+const canonical = new URL(localePath[lang], siteUrl).href
 const ogImage = new URL("/og-image.png", siteUrl).href
-const title = "Roman Denysov - Software Engineer (React, React Native, Next.js)"
-const description =
-  "Software engineer in Slovakia working with React, React Native and Next.js. Mobile apps, web applications and internal tools."
+const ogLocale = { en: "en_US", sk: "sk_SK" }
 
 const sameAs = [
   "https://github.com/RomanDenysov",
@@ -18,92 +24,83 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Roman Denysov",
-  url: siteUrl,
+  url: new URL("/", siteUrl).href,
   image: ogImage,
-  jobTitle: "Software Engineer",
+  jobTitle: lang === "sk" ? "Konateľ" : "Managing director",
+  worksFor: { "@type": "Organization", name: "Ergodic s.r.o.", url: "https://ergodic.sk" },
   address: { "@type": "PostalAddress", addressLocality: "Prešov", addressCountry: "SK" },
   knowsAbout: ["React", "React Native", "Next.js", "TypeScript"],
   sameAs,
 }
+
+const footerLink = "hover:text-primary hover:underline hover:underline-offset-4"
 ---
 
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={siteUrl} />
-    <meta name="theme-color" content="#ffffff" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(localePath.en, siteUrl).href} />
+    <link rel="alternate" hreflang="sk" href={new URL(localePath.sk, siteUrl).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath.en, siteUrl).href} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Roman Denysov" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[other]} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Roman Denysov - Software Engineer" />
+    <meta property="og:image:alt" content="Roman Denysov" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@RomanDenysov" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.description} />
     <meta name="twitter:image" content={ogImage} />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
     <Analytics />
   </head>
-  <body class="min-h-svh flex flex-col">
+  <body class="flex min-h-svh flex-col">
     <main class="mx-auto w-full max-w-4xl flex-1 p-6">
       <slot />
     </main>
     <footer class="mx-auto w-full max-w-4xl p-6">
       <hr class="mb-4" />
-      <div class="flex items-center justify-between gap-5">
-        <div class="flex items-center gap-3">
-          <span class="text-xs tracking-wide text-muted-foreground">© 2026 Roman Denysov · Client work via Ergodic s.r.o.</span>
-        </div>
-        <div class="flex items-center gap-2 text-sm tracking-tight text-muted-foreground">
-          <a
-            data-event="email_link_footer"
-            class="hover:text-primary hover:underline hover:underline-offset-4"
-            href="mailto:hello@denysov.dev"
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+        <span class="text-xs tracking-wide text-muted-foreground">
+          © 2026 Roman Denysov ·
+          <a data-event="ergodic_link_footer" href="https://ergodic.sk" target="_blank" rel="noopener noreferrer" class={footerLink}
+            >Ergodic s.r.o.</a
           >
-            hello@denysov.dev
-          </a>
-          <a
-            rel="noopener noreferrer"
-            data-event="github_link"
-            class="hover:text-primary hover:underline hover:underline-offset-4"
-            href="https://github.com/RomanDenysov"
-            target="_blank"
+        </span>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm tracking-tight text-muted-foreground">
+          <a data-event="email_link_footer" class={footerLink} href="mailto:hello@denysov.dev">hello@denysov.dev</a>
+          <a rel="noopener noreferrer" data-event="github_link" class={footerLink} href="https://github.com/RomanDenysov" target="_blank"
+            >GitHub</a
           >
-            GitHub
-          </a>
-          <a
-            rel="noopener noreferrer"
-            data-event="x_link"
-            class="hover:text-primary hover:underline hover:underline-offset-4"
-            href="https://x.com/RomanDenysov"
-            target="_blank"
-          >
-            X
-          </a>
+          <a rel="noopener noreferrer" data-event="x_link" class={footerLink} href="https://x.com/RomanDenysov" target="_blank">X</a>
           <a
             rel="noopener noreferrer"
             data-event="linkedin_link"
-            class="hover:text-primary hover:underline hover:underline-offset-4"
+            class={footerLink}
             href="https://www.linkedin.com/in/roman-denysov/"
-            target="_blank"
+            target="_blank">LinkedIn</a
           >
-            LinkedIn
-          </a>
+          <a data-event={`lang_${other}`} class={footerLink} href={localePath[other]} hreflang={other} lang={other}>{t.switchLabel}</a>
         </div>
       </div>
     </footer>
