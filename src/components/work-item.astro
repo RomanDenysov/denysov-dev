@@ -22,7 +22,7 @@ const { title, year, description, technologies, href, image, event } = item
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-medium after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4"
+              class="font-medium outline-none after:absolute after:inset-0 after:rounded-sm group-hover:underline group-hover:underline-offset-4 focus-visible:underline focus-visible:underline-offset-4 focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-foreground"
             >
               {title}
             </a>
@@ -32,14 +32,14 @@ const { title, year, description, technologies, href, image, event } = item
         }
         <span class="text-muted-foreground"> {description[lang]}</span>
       </div>
-      <span class="shrink-0 text-muted-foreground/60 tabular-nums">{year}</span>
+      <span class="shrink-0 text-muted-foreground tabular-nums">{year}</span>
     </div>
-    <p class="text-muted-foreground/60">{technologies.join(" · ")}</p>
+    <p class="text-xs text-muted-foreground">{technologies.join(" · ")}</p>
   </div>
   {
     image && (
       <div
-        class="work-item-preview pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-[320px] -translate-x-1/2 translate-y-1 rounded-lg bg-popover p-1 opacity-0 shadow-md ring-1 ring-foreground/10 transition-[opacity,transform] delay-100 duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-200"
+        class="work-item-preview pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-[320px] -translate-x-1/2 translate-y-1 rounded-lg bg-popover p-1 opacity-0 shadow-md ring-1 ring-foreground/10 transition-[opacity,transform] delay-100 duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-200 group-focus-within:translate-y-0 group-focus-within:opacity-100"
         aria-hidden="true"
       >
         <Image

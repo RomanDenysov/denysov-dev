@@ -72,7 +72,6 @@ const footerLink = "hover:text-primary hover:underline hover:underline-offset-4"
     <meta name="twitter:image" content={ogImage} />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
-    <Analytics />
   </head>
   <body class="flex min-h-svh flex-col">
     <main class="mx-auto w-full max-w-4xl flex-1 p-6">
@@ -107,5 +106,6 @@ const footerLink = "hover:text-primary hover:underline hover:underline-offset-4"
     <script>
       import "@/scripts/tracking"
     </script>
+    <Analytics />
   </body>
 </html>

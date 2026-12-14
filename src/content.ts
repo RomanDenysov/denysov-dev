@@ -39,7 +39,7 @@ export const sections: Section[] = [
         year: "2026",
         description: {
           en: "Table and event bookings for cafés and small restaurants. Live staff board, Stripe Connect payments, and an MCP server to run a venue from Claude or ChatGPT.",
-          sk: "Rezervácie stolov a podujatí pre kaviarne a malé reštaurácie. Živá tabuľa pre personál, platby cez Stripe Connect a MCP server na správu podniku z Claude alebo ChatGPT.",
+          sk: "Rezervácie stolov a podujatí pre kaviarne a malé reštaurácie. Prehľad rezervácií v reálnom čase pre personál, platby cez Stripe Connect a MCP server na správu podniku cez Claude alebo ChatGPT.",
         },
         technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Stripe", "MCP"],
         href: "https://heystol.com",
@@ -51,7 +51,7 @@ export const sections: Section[] = [
         year: "2026",
         description: {
           en: "Monthly invoicing for Slovak firms and their contractors: report the month, approve, issue PDF and Peppol UBL invoices. Built at Ergodic.",
-          sk: "Mesačná fakturácia pre slovenské firmy a ich dodávateľov: výkaz, schválenie, faktúry v PDF a Peppol UBL. Vyvinuté v Ergodic.",
+          sk: "Mesačná fakturácia pre slovenské firmy a ich dodávateľov: výkaz, schválenie, faktúry v PDF a Peppol UBL. Vyvinuté v spoločnosti Ergodic.",
         },
         technologies: ["React", "TanStack Router", "Hono", "oRPC", "PostgreSQL", "Astro"],
         href: "https://okfaktura.sk",
@@ -63,7 +63,7 @@ export const sections: Section[] = [
         year: "2026",
         description: {
           en: "Cookie consent management for EU businesses, built on the open-source SDK below.",
-          sk: "Správa súhlasov s cookies pre firmy v EÚ, postavená na open-source SDK nižšie.",
+          sk: "Správa súhlasov s cookies pre firmy v EÚ, postavená na open-source SDK uvedenom nižšie.",
         },
         technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Turborepo"],
         href: "https://consentify.dev",
@@ -75,7 +75,7 @@ export const sections: Section[] = [
         year: "2025",
         description: {
           en: "Free payment QR generator: PAY by square, Czech QR Platba and SEPA EPC. Public REST API and an MCP server.",
-          sk: "Bezplatný generátor platobných QR kódov: PAY by square, české QR Platba a SEPA EPC. Verejné REST API a MCP server.",
+          sk: "Bezplatný generátor platobných QR kódov: PAY by square, česká QR Platba a SEPA EPC. Verejné REST API a MCP server.",
         },
         technologies: ["Next.js", "TypeScript", "Vercel"],
         href: "https://qr-platby.com",
@@ -93,7 +93,7 @@ export const sections: Section[] = [
         year: "2026",
         description: {
           en: "Restaurant and boutique guesthouse site with a multilingual CMS. First venue live on STOL.",
-          sk: "Web reštaurácie a butikového penziónu s viacjazyčným CMS. Prvý podnik, ktorý beží na STOL.",
+          sk: "Web reštaurácie a butikového penziónu s viacjazyčným CMS. Prvý podnik, ktorý používa STOL.",
         },
         technologies: ["Next.js", "TypeScript", "Payload CMS", "PostgreSQL"],
         href: "https://www.zwicker.sk",
@@ -133,7 +133,7 @@ export const sections: Section[] = [
         year: "2025",
         description: {
           en: "SSR-safe consent SDK for React and vanilla JS. Zero dependencies, under 5 kB gzipped. On npm as @consentify/core.",
-          sk: "SDK pre súhlasy s podporou SSR, pre React aj čistý JS. Bez závislostí, pod 5 kB. Na npm ako @consentify/core.",
+          sk: "SDK na správu súhlasov, bezpečné pre SSR, pre React aj čistý JS. Bez závislostí, pod 5 kB (gzip). Na npm ako @consentify/core.",
         },
         technologies: ["TypeScript"],
         href: "https://github.com/consentify/consentify",
@@ -165,11 +165,11 @@ export const copy = {
     location: "Prešov, Slovensko",
     role: "Softvérový inžinier, konateľ",
     lead: "Vyvíjam softvér pre malé slovenské firmy: rezervácie, fakturáciu, platby a súhlasy s cookies. React, React Native a Next.js, od databázy po UI.",
-    current: "Popri tom: React Native pre priemyselného výrobcu z rebríčka Fortune 500, cez localhost s.r.o.",
+    current: "Hlavná práca: React Native pre priemyselného výrobcu z rebríčka Fortune 500, cez localhost s.r.o.",
     available: "Beriem webové a mobilné projekty pre firmy na Slovensku a v EÚ.",
-    reach: "Napíšte cez",
-    email: "e-mail",
-    or: "alebo",
+    reach: "Napíšte mi",
+    email: "e-mailom",
+    or: "alebo cez",
     switchLabel: "English",
   },
 } satisfies Record<Locale, Record<string, string>>
