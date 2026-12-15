@@ -1,5 +1,7 @@
 ---
 import WorkItem from "@/components/work-item.astro"
+import Preview from "@/components/preview.astro"
+import ergodicImage from "@/assets/ergodic.jpg"
 import { copy, sections, type Locale } from "@/content"
 
 interface Props {
@@ -17,9 +19,12 @@ const linkClass = "underline underline-offset-4 hover:text-primary"
     <h1 class="mb-2 text-2xl font-medium">Roman Denysov</h1>
     <p class="mb-4 text-base text-pretty">
       {t.role}
-      <a data-event="ergodic_link_hero" href="https://ergodic.sk" target="_blank" rel="noopener noreferrer" class={linkClass}
-        >Ergodic s.r.o.</a
-      >
+      <span data-work="Ergodic" class="group/preview relative inline-block">
+        <a data-event="ergodic_link_hero" href="https://ergodic.sk" target="_blank" rel="noopener noreferrer" class={linkClass}
+          >Ergodic s.r.o.</a
+        >
+        <Preview image={ergodicImage} placement="below" />
+      </span>
     </p>
     <div class="mb-5 flex max-w-2xl flex-col gap-2 leading-relaxed text-pretty">
       <p>{t.lead}</p>

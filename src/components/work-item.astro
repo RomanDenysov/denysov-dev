@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets"
+import Preview from "@/components/preview.astro"
 import type { Locale, WorkItem } from "@/content"
 
 interface Props {
@@ -11,7 +11,7 @@ const { item, lang } = Astro.props
 const { title, year, description, technologies, href, image, event } = item
 ---
 
-<li data-work={title} class="group relative border-b border-border">
+<li data-work={title} class="group group/preview relative border-b border-border">
   <div class="flex w-full min-w-0 flex-col gap-1 py-3 text-sm">
     <div class="flex min-w-0 items-baseline gap-x-3">
       <div class="min-w-0 flex-1">
@@ -36,22 +36,5 @@ const { title, year, description, technologies, href, image, event } = item
     </div>
     <p class="text-xs text-muted-foreground">{technologies.join(" · ")}</p>
   </div>
-  {
-    image && (
-      <div
-        class="work-item-preview pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-[320px] -translate-x-1/2 translate-y-1 rounded-lg bg-popover p-1 opacity-0 shadow-md ring-1 ring-foreground/10 transition-[opacity,transform] delay-100 duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-200 group-focus-within:translate-y-0 group-focus-within:opacity-100"
-        aria-hidden="true"
-      >
-        <Image
-          src={image}
-          alt=""
-          width={320}
-          height={200}
-          densities={[1, 2]}
-          loading="lazy"
-          class="block aspect-[16/10] rounded-md object-cover object-top"
-        />
-      </div>
-    )
-  }
+  {image && <Preview image={image} />}
 </li>
