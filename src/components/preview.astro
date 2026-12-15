@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+
+// Hover/focus thumbnail. The nearest ancestor with `group/preview` opens it.
+interface Props {
+  image: ImageMetadata
+  placement?: "above" | "below"
+}
+
+const { image, placement = "above" } = Astro.props
+const position =
+  placement === "above" ? "bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1" : "top-full left-0 mt-2 -translate-y-1"
+---
+
+<span
+  class:list={[
+    "work-item-preview pointer-events-none absolute z-50 block w-[320px] rounded-lg bg-popover p-1 opacity-0 shadow-md ring-1 ring-foreground/10 transition-[opacity,transform] delay-100 duration-150 ease-out group-hover/preview:translate-y-0 group-hover/preview:opacity-100 group-hover/preview:delay-200 group-focus-within/preview:translate-y-0 group-focus-within/preview:opacity-100",
+    position,
+  ]}
+  aria-hidden="true"
+>
+  <Image
+    src={image}
+    alt=""
+    width={320}
+    height={200}
+    densities={[1, 2]}
+    loading="lazy"
+    class="block aspect-[16/10] rounded-md object-cover object-top"
+  />
+</span>
